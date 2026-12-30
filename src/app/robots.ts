@@ -8,7 +8,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/ingresar"],
+      // /ingresar no va acá: tiene `noindex`, y Google solo puede verlo si se
+      // le permite entrar. Bloqueada, igual podría aparecer en resultados.
+      disallow: ["/admin"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { objetivoGeneral, objetivosEspecificos } from "@/content/objetivos";
 
 export const metadata: Metadata = {
-  title: "Objetivos",
+  title: "Objetivos de la asociación",
   description:
     "Objetivo general y objetivos específicos de ACPSIJUPBA, la Asociación Civil Psicólogos Jubilados y Pensionados de la Provincia de Buenos Aires.",
+  alternates: { canonical: "/objetivos" },
 };
 
 export default function PaginaObjetivos() {

@@ -4,8 +4,10 @@ import { TarjetaNoticia } from "@/components/publico/TarjetaNoticia";
 import { BotonLink } from "@/components/ui/Boton";
 
 export const metadata: Metadata = {
-  title: "Actividades",
-  description: "Próximas actividades y actividades realizadas de ACPSIJUPBA.",
+  title: "Actividades para psicólogos jubilados",
+  description:
+    "Encuentros, cultura, turismo y charlas para psicólogos jubilados y pensionados de la Provincia de Buenos Aires: próximas actividades y actividades realizadas.",
+  alternates: { canonical: "/actividades" },
 };
 
 export default async function PaginaNoticias() {

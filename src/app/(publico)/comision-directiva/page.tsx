@@ -5,7 +5,9 @@ import { TarjetaMiembro } from "@/components/publico/TarjetaMiembro";
 
 export const metadata: Metadata = {
   title: "Comisión Directiva",
-  description: "Autoridades de ACPSIJUPBA para el período vigente.",
+  description:
+    "Autoridades de la Asociación Civil Psicólogos Jubilados y Pensionados de la Provincia de Buenos Aires: mesa directiva, vocales y revisores de cuentas.",
+  alternates: { canonical: "/comision-directiva" },
 };
 
 function GrupoMiembros({

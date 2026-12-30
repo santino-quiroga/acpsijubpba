@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ComisionTrabajo, Noticia } from "@prisma/client";
 import { formatearFecha } from "@/lib/formato";
 import { obtenerUrlSitio } from "@/lib/site-url";
+import { NOMBRE_COMPLETO } from "@/lib/seo";
+import { JsonLd } from "@/components/publico/JsonLd";
 import { BotonCopiarEnlace } from "@/components/publico/BotonCopiarEnlace";
 
 const SITE_URL = obtenerUrlSitio();
@@ -27,17 +29,15 @@ export function DetalleNoticia({
     mainEntityOfPage: url,
     publisher: {
       "@type": "Organization",
-      name: "ACPSIJUPBA",
+      "@id": `${SITE_URL}/#organizacion`,
+      name: NOMBRE_COMPLETO,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
     },
   };
 
   return (
     <article className="mx-auto max-w-prosa px-4 py-12 md:px-6">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd datos={jsonLd} />
       <Link href="/actividades" className="font-bold text-verde-900 underline">
         ← Volver a actividades
       </Link>

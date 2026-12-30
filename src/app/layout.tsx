@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Lora } from "next/font/google";
+import { DESCRIPCION_SITIO, OPEN_GRAPH_BASE } from "@/lib/seo";
 import { obtenerUrlSitio } from "@/lib/site-url";
 import "./globals.css";
 
@@ -20,24 +21,14 @@ const SITE_URL = obtenerUrlSitio();
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ACPSIJUPBA",
+    default: "ACPSIJUPBA | Psicólogos Jubilados de la Provincia de Buenos Aires",
     template: "%s | ACPSIJUPBA",
   },
-  description:
-    "Asociación Civil Psicólogos Jubilados y Pensionados de la Provincia de Buenos Aires.",
-};
-
-// JSON-LD Organization (sección 12 del SDD). Datos fijos: el nombre, la
-// descripción y el logo no dependen del contenido editable del panel.
-const JSON_LD_ORGANIZACION = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Asociación Civil Psicólogos Jubilados y Pensionados de la Provincia de Buenos Aires",
-  alternateName: "ACPSIJUPBA",
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  description:
-    "Asociación Civil Psicólogos Jubilados y Pensionados de la Provincia de Buenos Aires.",
+  description: DESCRIPCION_SITIO,
+  openGraph: OPEN_GRAPH_BASE,
+  // Código de Google Search Console (método "Etiqueta HTML"). Sin la
+  // variable cargada, la etiqueta no se genera.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 // Aplica antes del primer pintado la escala de texto guardada por el control
@@ -64,10 +55,6 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_ESCALA_TEXTO }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ORGANIZACION) }}
-        />
       </head>
       <body>{children}</body>
     </html>

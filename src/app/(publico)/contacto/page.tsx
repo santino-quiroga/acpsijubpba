@@ -5,7 +5,9 @@ import { BotonLink } from "@/components/ui/Boton";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Cómo comunicarte con ACPSIJUPBA.",
+  description:
+    "Cómo comunicarte con ACPSIJUPBA, la asociación de psicólogos jubilados y pensionados de la Provincia de Buenos Aires.",
+  alternates: { canonical: "/contacto" },
 };
 
 function TarjetaContacto({

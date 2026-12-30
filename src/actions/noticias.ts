@@ -14,6 +14,7 @@ export type ResultadoNoticia = { error: string } | undefined;
 
 async function revalidarPublico(slug?: string) {
   revalidatePath("/");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/actividades");
   revalidatePath("/actividades/proximas");
   revalidatePath("/actividades/realizadas");

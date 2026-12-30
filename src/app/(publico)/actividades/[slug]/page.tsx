@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { obtenerNoticiaPorSlug } from "@/lib/noticias";
 import { DetalleNoticia } from "@/components/publico/DetalleNoticia";
+import { OPEN_GRAPH_BASE } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -18,10 +19,13 @@ export async function generateMetadata({
   return {
     title: noticia.titulo,
     description: noticia.resumen,
+    alternates: { canonical: `/actividades/${noticia.slug}` },
     openGraph: {
+      ...OPEN_GRAPH_BASE,
+      type: "article",
       title: noticia.titulo,
       description: noticia.resumen,
-      images: noticia.imagenUrl ? [noticia.imagenUrl] : undefined,
+      ...(noticia.imagenUrl ? { images: [noticia.imagenUrl] } : {}),
     },
   };
 }

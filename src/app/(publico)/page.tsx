@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import {
   obtenerComisionesActivas,
@@ -8,6 +9,14 @@ import { obtenerUltimasNoticias } from "@/lib/noticias";
 import { obtenerIconoComision } from "@/lib/iconos-comisiones";
 import { BotonLink } from "@/components/ui/Boton";
 import { TarjetaNoticia } from "@/components/publico/TarjetaNoticia";
+import { JsonLd } from "@/components/publico/JsonLd";
+import { DESCRIPCION_SITIO, NOMBRE_COMPLETO, NOMBRES_ALTERNATIVOS, SIGLA } from "@/lib/seo";
+import { obtenerUrlSitio } from "@/lib/site-url";
+
+const SITE_URL = obtenerUrlSitio();
+
+// El título y la descripción son los predeterminados de app/layout.tsx.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Página de Inicio (sección 7.2 del SDD).
 export default async function PaginaInicio() {
@@ -18,8 +27,42 @@ export default async function PaginaInicio() {
     obtenerUltimasNoticias(),
   ]);
 
+  const redes = [datosContacto?.facebookUrl, datosContacto?.instagramUrl].filter(Boolean);
+
+  // WebSite: le indica a Google el nombre del sitio. Organization: identifica
+  // a la asociación, con los datos de contacto cargados en el panel.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#sitio`,
+        url: `${SITE_URL}/`,
+        name: SIGLA,
+        alternateName: [NOMBRE_COMPLETO, ...NOMBRES_ALTERNATIVOS.slice(1)],
+        inLanguage: "es-AR",
+        publisher: { "@id": `${SITE_URL}/#organizacion` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organizacion`,
+        name: NOMBRE_COMPLETO,
+        alternateName: NOMBRES_ALTERNATIVOS,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo.png`,
+        description: DESCRIPCION_SITIO,
+        areaServed: "Provincia de Buenos Aires, Argentina",
+        email: datosContacto?.email || undefined,
+        telephone: datosContacto?.telefono || undefined,
+        address: datosContacto?.direccion || undefined,
+        sameAs: redes.length > 0 ? redes : undefined,
+      },
+    ],
+  };
+
   return (
     <div className="flex flex-col">
+      <JsonLd datos={jsonLd} />
       <section className="border-b border-tierra-100 bg-verde-100">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 py-16 text-center md:px-6">
           <Image

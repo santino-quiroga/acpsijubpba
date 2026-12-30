@@ -59,6 +59,7 @@ producción, sin generar una nueva).
 | `DATABASE_URL_UNPOOLED` | Conexión directa, la que usa `prisma migrate`. |
 | `BLOB_READ_WRITE_TOKEN` | Token de Vercel Blob, para subir imágenes de actividades y fotos de la Comisión Directiva. |
 | `NEXT_PUBLIC_SITE_URL` | URL pública del sitio (ej. `https://acpsijupba.org.ar`). Se usa para el sitemap, el `robots.txt` y los enlaces para compartir. |
+| `GOOGLE_SITE_VERIFICATION` | Código de verificación de Google Search Console (opcional). Ver "Aparecer en Google". |
 | `SEED_ADMIN_USUARIO` / `SEED_ADMIN_NOMBRE` / `SEED_ADMIN_PASSWORD` | Datos del administrador que crea el seed la primera vez. |
 | `SEED_DEMO` | En `true`, el seed agrega además actividades de ejemplo (solo para desarrollo). |
 
@@ -131,3 +132,24 @@ correspondiente.
 4. Build command: `prisma migrate deploy && next build`.
 5. Correr el seed una única vez contra producción (`npm run db:seed`, con
    las variables de entorno de producción).
+
+## Aparecer en Google
+
+El sitio ya genera títulos, descripciones, URLs canónicas, datos
+estructurados y el sitemap. Para que Google lo muestre hay que avisarle, una
+sola vez:
+
+1. Conectar el dominio definitivo en Vercel (**Settings → Domains**), redirigir
+   a él la dirección `.vercel.app` y actualizar `NEXT_PUBLIC_SITE_URL`.
+2. Entrar a [Google Search Console](https://search.google.com/search-console)
+   con la cuenta de la asociación y agregar la propiedad como **"Prefijo de
+   URL"**.
+3. Elegir el método **"Etiqueta HTML"**, copiar solo el valor de `content` y
+   cargarlo en Vercel como `GOOGLE_SITE_VERIFICATION`. Volver a desplegar y
+   tocar **"Verificar"**.
+4. En **Sitemaps**, enviar `sitemap.xml`.
+5. En **Inspección de URLs**, pegar la dirección de la portada y tocar
+   **"Solicitar indexación"**.
+
+También ayuda mucho que otros sitios enlacen al de la asociación: el Colegio
+de Psicólogos, la Caja de Psicólogos y las redes sociales propias.

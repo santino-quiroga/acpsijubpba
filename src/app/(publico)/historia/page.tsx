@@ -7,9 +7,10 @@ import {
 } from "@/content/historia";
 
 export const metadata: Metadata = {
-  title: "Historia",
+  title: "Historia de la asociación",
   description:
-    "Cómo se formó ACPSIJUPBA: del grupo de colegas jubilados en 2013 a la Asociación Civil con Personería Jurídica.",
+    "Cómo se formó la asociación de psicólogos jubilados de la Provincia de Buenos Aires: del grupo de colegas en 2013 a la Asociación Civil con Personería Jurídica.",
+  alternates: { canonical: "/historia" },
 };
 
 export default function PaginaHistoria() {

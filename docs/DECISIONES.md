@@ -642,3 +642,14 @@ base real: `/actividades` y `/actividades/[slug]` con datos reales
 (incluida una actividad ya publicada), el nav público muestra "Actividades"
 apuntando a `/actividades`, y las cuatro rutas viejas redirigen (308) a las
 nuevas.
+
+## SEO para búsquedas de la asociación (30/12/2026)
+
+- La portada se titulaba solo "ACPSIJUPBA"; ahora incluye "Psicólogos
+  Jubilados de la Provincia de Buenos Aires", que es lo que la gente busca.
+- Los textos comunes están en `src/lib/seo.ts`. Cada página pública tiene URL
+  canónica; los listados filtrados por comisión apuntan al listado completo.
+- `/ingresar` se sacó del `Disallow` de `robots.txt`: bloqueada, Google no
+  podía leer su `noindex`.
+- Publicar o editar una actividad ahora también regenera `/sitemap.xml`, que
+  antes quedaba con la lista del último deploy.
